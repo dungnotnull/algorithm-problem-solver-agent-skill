@@ -1,0 +1,290 @@
+{
+  "skill_name": "algorithm-problem-solver",
+  "version": "1.0.0",
+  "evals": [
+    {
+      "id": 1,
+      "name": "Two Sum Sorted Array",
+      "category": "array",
+      "pattern": "two-pointers",
+      "prompt": "Solve this LeetCode problem: Given a 1-indexed array of integers that is already sorted in non-decreasing order, find two numbers such that they add up to a specific target number. Return the indices of the two numbers (1-indexed). You may assume that each input would have exactly one solution, and you may not use the same element twice. Example: Input: numbers = [2,7,11,15], target = 9. Output: [1,2]. Provide multiple solution approaches with complexity analysis and recommend the best one for an interview context.",
+      "expected_output": {
+        "patterns_identified": ["two-pointers", "hash-map"],
+        "approaches_count": 3,
+        "has_brute_force": true,
+        "has_optimized": true,
+        "has_complexity_analysis": true,
+        "has_recommendation": true,
+        "handles_edge_cases": true
+      },
+      "assertions": [
+        {
+          "name": "Identifies Two Pointers Pattern",
+          "check": "output.patterns_identified.includes('two-pointers')",
+          "description": "Should identify two pointers as primary pattern for sorted array pair finding"
+        },
+        {
+          "name": "Provides Three Approaches",
+          "check": "output.approaches_count >= 3",
+          "description": "Should provide brute force, hash map, and two pointers approaches"
+        },
+        {
+          "name": "Includes Brute Force",
+          "check": "output.has_brute_force === true",
+          "description": "Should include O(n²) brute force approach"
+        },
+        {
+          "name": "Includes Optimized Solution",
+          "check": "output.has_optimized === true",
+          "description": "Should include O(n) two pointers solution"
+        },
+        {
+          "name": "Analyzes Complexity",
+          "check": "output.has_complexity_analysis === true",
+          "description": "Should provide time and space complexity for each approach"
+        },
+        {
+          "name": "Makes Context-Aware Recommendation",
+          "check": "output.has_recommendation === true",
+          "description": "Should recommend best approach for interview context"
+        },
+        {
+          "name": "Handles Edge Cases",
+          "check": "output.handles_edge_cases === true",
+          "description": "Should discuss edge cases like no solution"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Maximum Subarray",
+      "category": "array",
+      "pattern": "sliding-window",
+      "prompt": "Solve this problem: Given an integer array nums, find the contiguous subarray (containing at least one number) which has the largest sum and return its sum. Example: Input: nums = [-2,1,-3,4,-1,2,1,-5,4], Output: 6 (subarray [4,-1,2,1]). Provide multiple approaches with complete analysis.",
+      "expected_output": {
+        "patterns_identified": ["kadane", "sliding-window", "dynamic-programming"],
+        "approaches_count": 3,
+        "handles_all_negative": true,
+        "mentions_kadane": true
+      },
+      "assertions": [
+        {
+          "name": "Identifies Kadane's Algorithm",
+          "check": "output.patterns_identified.includes('kadane') || output.mentions_kadane === true",
+          "description": "Should identify Kadane's algorithm as optimal approach"
+        },
+        {
+          "name": "Handles All Negative Numbers",
+          "check": "output.handles_all_negative === true",
+          "description": "Should handle case where all numbers are negative"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Longest Increasing Subsequence",
+      "category": "dynamic-programming",
+      "pattern": "dp",
+      "prompt": "Solve this classic DP problem: Given an integer array nums, return the length of the longest strictly increasing subsequence. Example: Input: nums = [10,9,2,5,3,7,101,18], Output: 4 (subsequence [2,3,7,101]). This is for a coding contest - optimize for efficiency.",
+      "expected_output": {
+        "patterns_identified": ["dynamic-programming", "binary-search"],
+        "has_dp_solution": true,
+        "has_binary_search_optimization": true,
+        "context": "contest"
+      },
+      "assertions": [
+        {
+          "name": "Provides DP Solution",
+          "check": "output.has_dp_solution === true",
+          "description": "Should provide standard O(n²) DP solution"
+        },
+        {
+          "name": "Provides Binary Search Optimization",
+          "check": "output.has_binary_search_optimization === true",
+          "description": "Should provide O(n log n) binary search optimization for contest"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Number of Islands",
+      "category": "graph",
+      "pattern": "dfs-bfs",
+      "prompt": "Given an m x n 2D binary grid which represents a map of '1's (land) and '0's (water), return the number of islands. An island is surrounded by water and is formed by connecting adjacent lands horizontally or vertically. Example: grid = [['1','1','0','0','0'],['1','1','0','0','0'],['0','0','1','0','0'],['0','0','0','1','1']] should return 3.",
+      "expected_output": {
+        "patterns_identified": ["graph-traversal", "dfs", "bfs"],
+        "handles_grid_as_graph": true,
+        "marks_visited_cells": true
+      },
+      "assertions": [
+        {
+          "name": "Treats Grid as Graph",
+          "check": "output.handles_grid_as_graph === true",
+          "description": "Should recognize grid as graph structure"
+        },
+        {
+          "name": "Marks Visited",
+          "check": "output.marks_visited_cells === true",
+          "description": "Should explain how to mark visited cells to avoid revisiting"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Valid Palindrome",
+      "category": "string",
+      "pattern": "two-pointers",
+      "prompt": "A phrase is a palindrome if after converting all uppercase letters to lowercase and removing all non-alphanumeric characters, it reads the same forward and backward. Given a string s, return true if it's a palindrome. Example: s = 'A man, a plan, a canal: Panama' should return true. This is for an interview - focus on readability.",
+      "expected_output": {
+        "patterns_identified": ["two-pointers"],
+        "handles_alphanumeric_filtering": true,
+        "case_insensitive": true,
+        "context": "interview"
+      },
+      "assertions": [
+        {
+          "name": "Filters Alphanumeric",
+          "check": "output.handles_alphanumeric_filtering === true",
+          "description": "Should explain filtering non-alphanumeric characters"
+        },
+        {
+          "name": "Case Insensitive",
+          "check": "output.case_insensitive === true",
+          "description": "Should handle case conversion"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Course Schedule",
+      "category": "graph",
+      "pattern": "topological-sort",
+      "prompt": "There are numCourses courses labeled 0 to numCourses-1. You're given prerequisites array where prerequisites[i] = [ai, bi] means you must take course bi before ai. Return true if you can finish all courses (no cycles), false otherwise. Example: numCourses = 2, prerequisites = [[1,0]] returns true.",
+      "expected_output": {
+        "patterns_identified": ["topological-sort", "cycle-detection", "dfs", "bfs"],
+        "builds_adjacency_list": true,
+        "detects_cycles": true
+      },
+      "assertions": [
+        {
+          "name": "Builds Adjacency List",
+          "check": "output.builds_adjacency_list === true",
+          "description": "Should explain building adjacency list from prerequisites"
+        },
+        {
+          "name": "Detects Cycles",
+          "check": "output.detects_cycles === true",
+          "description": "Should explain cycle detection logic"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Coin Change",
+      "category": "dynamic-programming",
+      "pattern": "unbounded-knapsack",
+      "prompt": "Given integer array coins representing different denominations and integer amount, return fewest number of coins to make that amount. Return -1 if impossible. Example: coins = [1,2,5], amount = 11 returns 3 (5+5+1). This is for production - need robust solution.",
+      "expected_output": {
+        "patterns_identified": ["unbounded-knapsack", "dynamic-programming"],
+        "handles_impossible_case": true,
+        "context": "production"
+      },
+      "assertions": [
+        {
+          "name": "Handles Impossible Case",
+          "check": "output.handles_impossible_case === true",
+          "description": "Should explain handling when amount can't be made"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Merge Intervals",
+      "category": "array",
+      "pattern": "merge-intervals",
+      "prompt": "Given array of intervals where intervals[i] = [start_i, end_i], merge all overlapping intervals and return array of non-overlapping intervals. Example: [[1,3],[2,6],[8,10],[15,18]] returns [[1,6],[8,10],[15,18]].",
+      "expected_output": {
+        "patterns_identified": ["merge-intervals", "sorting"],
+        "sorts_by_start": true,
+        "single_pass_merge": true
+      },
+      "assertions": [
+        {
+          "name": "Sorts by Start Time",
+          "check": "output.sorts_by_start === true",
+          "description": "Should explain sorting intervals by start time"
+        },
+        {
+          "name": "Single Pass Merge",
+          "check": "output.single_pass_merge === true",
+          "description": "Should explain single pass through sorted intervals"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Validate BST",
+      "category": "tree",
+      "pattern": "tree-traversal",
+      "prompt": "Given root of binary tree, determine if it's a valid BST. BST: left subtree has only nodes with keys less than node's key, right subtree has only greater keys, both subtrees must also be BSTs. Example: root = [2,1,3] returns true.",
+      "expected_output": {
+        "patterns_identified": ["tree-traversal", "dfs"],
+        "validates_ranges": true,
+        "handles_integer_overflow": true
+      },
+      "assertions": [
+        {
+          "name": "Validates Ranges",
+          "check": "output.validates_ranges === true",
+          "description": "Should explain min/max range validation approach"
+        },
+        {
+          "name": "Handles Overflow",
+          "check": "output.handles_integer_overflow === true",
+          "description": "Should mention handling integer boundaries"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Binary Search",
+      "category": "array",
+      "pattern": "binary-search",
+      "prompt": "Implement binary search to find target in sorted array. Return index if found, -1 if not. Array is sorted in ascending order, may contain duplicates. Example: nums = [-1,0,3,5,9,12], target = 9 returns 4.",
+      "expected_output": {
+        "patterns_identified": ["binary-search"],
+        "time_complexity": "O(log n)",
+        "handles_duplicates": true
+      },
+      "assertions": [
+        {
+          "name": "Correct Complexity",
+          "check": "output.time_complexity === 'O(log n)'",
+          "description": "Should correctly identify O(log n) time complexity"
+        },
+        {
+          "name": "Handles Duplicates",
+          "check": "output.handles_duplicates === true",
+          "description": "Should explain behavior with duplicates (first/last/any)"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "total_evals": 10,
+    "categories": ["array", "dynamic-programming", "graph", "string", "tree"],
+    "patterns_covered": [
+      "two-pointers",
+      "sliding-window",
+      "dynamic-programming",
+      "unbounded-knapsack",
+      "binary-search",
+      "merge-intervals",
+      "topological-sort",
+      "dfs",
+      "bfs",
+      "tree-traversal"
+    ],
+    "contexts_tested": ["interview", "production", "contest", "learning"]
+  }
+}
